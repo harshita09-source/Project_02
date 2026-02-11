@@ -71,4 +71,17 @@ public class StudentController {
 		return "index";
 		
 	}
+	
+    //method to display saved students data
+	@GetMapping("/viewStudents")
+	public String getStudentsData(Model model) {
+		
+		List<StudentEntity> studentsList= repo.findAll();
+		
+		model.addAttribute("students",studentsList);
+		
+		return "data";
+		
+	}
+	
 }
